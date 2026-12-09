@@ -502,15 +502,7 @@ public sealed class FtpClientService(
     {
         try
         {
-            if (recursive)
-            {
-                await RemoveDirectoryRecursive(path);
-            }
-            else
-            {
-                await ftp.Base.RemoveDirectory(path, ct);
-            }
-
+            await ftp.RemoveDirectory(path, recursive, ct);
             _log.LogInformation("Directory removed: {path}", path);
         }
         catch (Exception e)
@@ -520,31 +512,6 @@ public sealed class FtpClientService(
         finally
         {
             _remoteChanged.OnNext(Unit.Default);
-        }
-
-        return;
-
-        async Task RemoveDirectoryRecursive(string directoryPath)
-        {
-            var itemsInDir = ftp.Entries.Where(x => x.Value.ParentPath == directoryPath).ToList();
-
-            foreach (var e in itemsInDir)
-            {
-                switch (e.Value.Type)
-                {
-                    case FtpEntryType.Directory:
-                        await RemoveDirectoryRecursive(e.Key);
-                        break;
-                    case FtpEntryType.File:
-                        await ftp.Base.RemoveFile(e.Key, ct);
-                        break;
-                    default:
-                        _log.LogError("Unknown FTP entry type: ({type})", e.Value.Type);
-                        break;
-                }
-            }
-
-            await ftp.Base.RemoveDirectory(directoryPath, ct);
         }
     }
 
@@ -557,27 +524,36 @@ public sealed class FtpClientService(
 
     public async Task CreateDirectoryAsync(string path, CancellationToken ct = default)
     {
+        var basePath = string.IsNullOrWhiteSpace(path)
+            ? MavlinkFtpHelper.DirectorySeparator.ToString()
+            : path;
+
         var folderNumber = 1;
+        string fullPath;
         while (true)
         {
-            var name = $"Folder{folderNumber}{MavlinkFtpHelper.DirectorySeparator}";
-            ftp.Entries.FirstOrDefault(x => x.Key == $"{path}{name}").Deconstruct(out var k, out _);
-            if (!string.IsNullOrEmpty(k))
+            fullPath = MavlinkFtpHelper.Combine(
+                basePath,
+                $"Folder{folderNumber}{MavlinkFtpHelper.DirectorySeparator}"
+            );
+            if (ftp.Entries.ContainsKey(fullPath))
             {
                 folderNumber++;
                 continue;
             }
 
-            name =
-                path == $"{MavlinkFtpHelper.DirectorySeparator}"
-                    ? $"{MavlinkFtpHelper.DirectorySeparator}{name}"
-                    : $"{path}{MavlinkFtpHelper.DirectorySeparator}{name}";
-
-            _log.LogInformation("Creating directory '{Path}'", name);
-            await ftp.Base.CreateDirectory(name, ct);
             break;
         }
-        _remoteChanged.OnNext(Unit.Default);
+
+        try
+        {
+            _log.LogInformation("Creating directory '{Path}'", fullPath);
+            await ftp.Base.CreateDirectory(fullPath, ct);
+        }
+        finally
+        {
+            _remoteChanged.OnNext(Unit.Default);
+        }
     }
 
     public async Task<uint> CalculateCrc32Async(string filePath, CancellationToken ct = default)

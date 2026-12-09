@@ -33,12 +33,7 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </avalonia1:Workspace>
-        <StackPanel
-            HorizontalAlignment="Left"
-            VerticalAlignment="Bottom"
-            Margin="8"
-            Spacing="8"
-        >
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8" Spacing="8">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <geoMap:MapZoomControl
                     VerticalAlignment="Bottom"

@@ -696,43 +696,47 @@ public class FileBrowserViewModel
         var items = await _ftpService.Refresh(ct);
 
         var selected = RemoteSelectedItem.Value?.Key;
-        var toRemove = _rawRemoteEntries.Where(oldItem =>
-            items.All(newItem =>
-            {
-                if (oldItem.Key != newItem.Key)
+        var toRemove = _rawRemoteEntries
+            .Where(oldItem =>
+                items.All(newItem =>
                 {
-                    return true;
-                }
+                    if (oldItem.Key != newItem.Key)
+                    {
+                        return true;
+                    }
 
-                if (oldItem.Value is not FtpFile of || newItem.Value is not FtpFile nf)
-                {
-                    return false;
-                }
+                    if (oldItem.Value is not FtpFile of || newItem.Value is not FtpFile nf)
+                    {
+                        return false;
+                    }
 
-                return of.Size != nf.Size;
-            })
-        );
+                    return of.Size != nf.Size;
+                })
+            )
+            .ToArray();
         foreach (var item in toRemove)
         {
             _rawRemoteEntries.Remove(item);
         }
 
-        var toAdd = items.Where(newItem =>
-            _rawRemoteEntries.All(oldItem =>
-            {
-                if (newItem.Key != oldItem.Key)
+        var toAdd = items
+            .Where(newItem =>
+                _rawRemoteEntries.All(oldItem =>
                 {
-                    return true;
-                }
+                    if (newItem.Key != oldItem.Key)
+                    {
+                        return true;
+                    }
 
-                if (newItem.Value is not FtpFile nf || oldItem.Value is not FtpFile of)
-                {
-                    return false;
-                }
+                    if (newItem.Value is not FtpFile nf || oldItem.Value is not FtpFile of)
+                    {
+                        return false;
+                    }
 
-                return of.Size != nf.Size;
-            })
-        );
+                    return of.Size != nf.Size;
+                })
+            )
+            .ToArray();
         _rawRemoteEntries.AddRange(toAdd);
 
         RestoreRemoteSelectionOnce();
@@ -1358,10 +1362,12 @@ public class FileBrowserViewModel
 
         _ftpService
             .RemoteChanged.ThrottleLast(TimeSpan.FromMilliseconds(200))
+            .ObserveOnUIThreadDispatcher()
             .SubscribeAwait(async (_, c) => await RefreshRemoteImpl(c))
             .RegisterTo(onDisconnectedToken);
         _ftpService
-            .RemoteChanging.Subscribe(isBusy => IsUiBlocked.OnNext(isBusy))
+            .RemoteChanging.ObserveOnUIThreadDispatcher()
+            .Subscribe(isBusy => IsUiBlocked.OnNext(isBusy))
             .RegisterTo(onDisconnectedToken);
 
         _backend = new FileBrowserBackend(_localFilesService, _ftpService);

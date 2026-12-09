@@ -6,7 +6,7 @@
         <AvaloniaVersion>12.1.4</AvaloniaVersion>
         <AvaloniaDataGridVersion>12.1.2</AvaloniaDataGridVersion>
         <AsvAvaloniaVersion>3.1.1</AsvAvaloniaVersion>
-        <AsvMavlinkVersion>4.4.3</AsvMavlinkVersion>
+        <AsvMavlinkVersion>4.4.6-dev.2</AsvMavlinkVersion>
         <AsvGnssVersion>2.5.2</AsvGnssVersion>
         <AsvLauncherApiVersion>0.0.1</AsvLauncherApiVersion>
 

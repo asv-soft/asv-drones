@@ -33,6 +33,18 @@ jobs:
         with:
           dotnet-version: '10.x.x'
 
+      - name: Configure GitHub Packages
+        env:
+          NUGET_USERNAME: ${{ secrets.USER_NAME }}
+          NUGET_TOKEN: ${{ secrets.GIHUB_NUGET_AUTH_TOKEN }}
+        run: |
+          dotnet nuget add source \
+            "https://nuget.pkg.github.com/asv-soft/index.json" \
+            --name github \
+            --username "$NUGET_USERNAME" \
+            --password "$NUGET_TOKEN" \
+            --store-password-in-clear-text
+
       - name: Restore desktop and launcher
         run: |
           dotnet restore src/Asv.Drones.Desktop/Asv.Drones.Desktop.csproj -p:Configuration=Release
