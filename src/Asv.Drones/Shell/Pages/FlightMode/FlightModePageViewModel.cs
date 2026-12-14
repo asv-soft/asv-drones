@@ -58,7 +58,7 @@ public class FlightModePageViewModel : PageViewModel<IFlightModePage>, IFlightMo
         Map = new MapViewModel(nameof(Map), mapService)
             .SetRoutableParent(this)
             .DisposeItWith(Disposable);
-        TileProviderSelectorViewModel = new TileProviderSelectorViewModel(mapService, loggerFactory)
+        TileProviderSelectorViewModel = new TileProviderSelectorViewModel(mapService)
             .SetRoutableParent(this)
             .DisposeItWith(Disposable);
     }

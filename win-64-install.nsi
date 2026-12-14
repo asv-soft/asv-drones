@@ -22,16 +22,20 @@
 !insertmacro MUI_LANGUAGE "English"
 
 Name "Asv Drones "
-OutFile "AsvDronesInstaller.exe"
+!ifndef INSTALLER_PATH
+  !define INSTALLER_PATH "AsvDronesInstaller.exe"
+!endif
+OutFile "${INSTALLER_PATH}"
 InstallDir "$PROGRAMFILES\Asv\Asv-Drones"
 ShowInstDetails show
 ShowUnInstDetails show
 
 ; Following lists the files you want to include, go through this list carefully!
 Section "Core Files (required)" SEC01
+  SectionIn RO
   SetOutPath "$INSTDIR"
   ; Check dir in yml where your project is stored
-  File /r "./publish/app\\*.*"
+  File /r "publish\app\*.*"
 SectionEnd
 
 ; Section for shortcuts
