@@ -55,6 +55,10 @@ public sealed class LinkQualityTelemetryItemFactory(IUnitService unitService)
             t.ProgressColor = status;
             t.StatusColor = status;
             t.StatusIconColor = status;
+            t.StatusIconAnimation =
+                changes.LinkState == LinkState.Downgrade
+                    ? AsvAnimationKind.Blink
+                    : AsvAnimationKind.None;
         }
     }
 
@@ -62,7 +66,7 @@ public sealed class LinkQualityTelemetryItemFactory(IUnitService unitService)
     {
         return state switch
         {
-            LinkState.Downgrade => AsvColorKind.Warning | AsvColorKind.Blink,
+            LinkState.Downgrade => AsvColorKind.Warning,
             LinkState.Disconnected => AsvColorKind.Error,
             _ => AsvColorKind.Success,
         };

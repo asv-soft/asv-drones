@@ -18,6 +18,62 @@
     <Panel>
         <geoMap:MapView x:Name="PART_Map" DataContext="{CompiledBinding Map}" />
         <avalonia1:Workspace x:Name="PART_Workspace" ItemsSource="{Binding WidgetsView}">
+            <avalonia1:Workspace.CenterOverlay>
+                <Grid Background="{x:Null}">
+                    <Grid
+                        VerticalAlignment="Top"
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="8"
+                        Background="{x:Null}"
+                    >
+                        <Panel Grid.Column="0" ClipToBounds="True">
+                            <geoMap:MapRuler
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Map="{Binding Map}"
+                                UnitService="{Binding UnitService}"
+                            />
+                        </Panel>
+                        <geoMap:TileProviderSelectorView
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            DataContext="{Binding TileProviderSelectorViewModel}"
+                        />
+                    </Grid>
+                    <Grid
+                        VerticalAlignment="Bottom"
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="8"
+                        Background="{x:Null}"
+                    >
+                        <Panel Grid.Column="0" ClipToBounds="True">
+                            <geoMap:MapScaleControl
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,0,6"
+                                CenterMap="{Binding Map.CenterMap.Value}"
+                                Zoom="{Binding Map.Zoom.Value}"
+                                Provider="{Binding Map.CurrentProvider.Value}"
+                                UnitService="{Binding UnitService}"
+                            />
+                        </Panel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Spacing="8">
+                            <geoMap:MapZoomControl
+                                HorizontalAlignment="Center"
+                                Zoom="{Binding Map.Zoom.Value, Mode=TwoWay}"
+                                MinZoom="{Binding Map.MinZoom.Value}"
+                                MaxZoom="{Binding Map.MaxZoom.Value}"
+                            />
+                            <geoMap:MapCompass
+                                HorizontalAlignment="Center"
+                                Rotation="{Binding Map.Rotation.Value}"
+                                GestureSurface="{Binding #PART_Map}"
+                                TouchpadRotationSensitivity="1"
+                            />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </avalonia1:Workspace.CenterOverlay>
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <avalonia1:WorkspacePanel />
@@ -33,39 +89,5 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </avalonia1:Workspace>
-        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8" Spacing="8">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <geoMap:MapZoomControl
-                    VerticalAlignment="Bottom"
-                    Zoom="{Binding Map.Zoom.Value, Mode=TwoWay}"
-                    MinZoom="{Binding Map.MinZoom.Value}"
-                    MaxZoom="{Binding Map.MaxZoom.Value}"
-                />
-                <geoMap:TileProviderSelectorView
-                    VerticalAlignment="Bottom"
-                    DataContext="{Binding TileProviderSelectorViewModel}"
-                />
-            </StackPanel>
-            <geoMap:MapScaleControl
-                HorizontalAlignment="Left"
-                CenterMap="{Binding Map.CenterMap.Value}"
-                Zoom="{Binding Map.Zoom.Value}"
-                Provider="{Binding Map.CurrentProvider.Value}"
-                UnitService="{Binding UnitService}"
-            />
-            <geoMap:MapRuler
-                HorizontalAlignment="Left"
-                Map="{Binding Map}"
-                UnitService="{Binding UnitService}"
-            />
-        </StackPanel>
-        <geoMap:MapCompass
-            Rotation="{Binding Map.Rotation.Value}"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Bottom"
-            Margin="8"
-            GestureSurface="{Binding #PART_Map}"
-            TouchpadRotationSensitivity="1"
-        />
     </Panel>
 </UserControl>

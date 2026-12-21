@@ -61,12 +61,13 @@ public sealed class AltitudeTelemetryItemFactory(IUnitService unitService) : ITe
             var isPullUpRequired = IsPullUpRequired(changes);
             t.StatusText = isPullUpRequired ? RS.AltitudeTelemetry_StatusText_PullUp : null;
             t.StatusTextColor = isPullUpRequired
-                ? AsvColorKind.Error | AsvColorKind.Blink
+                ? AsvColorKind.Error
                 : TelemetryHelper.DefaultStatusColor;
             t.StatusIcon = isPullUpRequired ? MaterialIconKind.AlertCircle : null;
-            t.StatusIconColor = isPullUpRequired
-                ? AsvColorKind.Error | AsvColorKind.Blink
-                : AsvColorKind.None;
+            t.StatusIconColor = isPullUpRequired ? AsvColorKind.Error : AsvColorKind.None;
+            t.StatusIconAnimation = isPullUpRequired
+                ? AsvAnimationKind.Blink
+                : AsvAnimationKind.None;
         }
     }
 

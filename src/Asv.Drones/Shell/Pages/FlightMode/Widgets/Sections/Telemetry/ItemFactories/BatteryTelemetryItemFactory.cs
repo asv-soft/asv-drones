@@ -83,10 +83,12 @@ public sealed class BatteryTelemetryItemFactory(IUnitService unitService) : ITel
             t.Units = changes.ProgressUnit.Symbol;
             t.Progress = percentCharge;
             t.StatusText = CreateStatusString(changes);
-            t.StatusColor = GetStatusColor(changes.Charge);
-            t.ProgressColor = GetStatusColor(changes.Charge);
+            var (color, animation) = GetStatusStyle(changes.Charge);
+            t.StatusColor = color;
+            t.ProgressColor = color;
             t.StatusIcon = GetStatusIcon(changes.Charge);
-            t.StatusIconColor = GetStatusColor(changes.Charge);
+            t.StatusIconColor = color;
+            t.StatusIconAnimation = animation;
         }
     }
 
@@ -101,15 +103,15 @@ public sealed class BatteryTelemetryItemFactory(IUnitService unitService) : ITel
         return sb.ToString();
     }
 
-    private static AsvColorKind GetStatusColor(double percent)
+    private static (AsvColorKind Color, AsvAnimationKind Animation) GetStatusStyle(double percent)
     {
         return percent switch
         {
-            > 0.7d => AsvColorKind.Success,
-            > 0.5d => AsvColorKind.Warning,
-            > 0.4d => AsvColorKind.Warning | AsvColorKind.Blink,
-            < 0.3d => AsvColorKind.Error | AsvColorKind.Blink,
-            _ => TelemetryHelper.DefaultStatusColor,
+            > 0.7d => (AsvColorKind.Success, AsvAnimationKind.None),
+            > 0.5d => (AsvColorKind.Warning, AsvAnimationKind.None),
+            > 0.4d => (AsvColorKind.Warning, AsvAnimationKind.Blink),
+            < 0.3d => (AsvColorKind.Error, AsvAnimationKind.Blink),
+            _ => (TelemetryHelper.DefaultStatusColor, AsvAnimationKind.None),
         };
     }
 
