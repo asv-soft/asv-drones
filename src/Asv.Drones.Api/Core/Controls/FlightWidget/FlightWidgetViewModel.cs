@@ -56,6 +56,12 @@ public abstract class FlightWidgetViewModel<TSelf> : ViewModel<TSelf>, IFlightWi
         set => SetField(ref field, value);
     }
 
+    public AsvAnimationKind IconAnimation
+    {
+        get;
+        set => SetField(ref field, value);
+    }
+
     public string? Header
     {
         get;
