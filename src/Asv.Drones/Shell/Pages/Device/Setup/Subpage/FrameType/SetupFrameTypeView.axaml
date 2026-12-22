@@ -54,7 +54,7 @@
                     Margin="0"
                 >
                     <icons:MaterialIcon
-                        Classes="medium"
+                        avalonia:AsvPalette.Size="Medium"
                         Kind="Sync"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"

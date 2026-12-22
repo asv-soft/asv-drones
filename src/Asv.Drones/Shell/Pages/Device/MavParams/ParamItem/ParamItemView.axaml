@@ -39,12 +39,12 @@
                     <Panel>
                         <avalonia:MaterialIcon
                             IsVisible="{CompiledBinding IsPinned.ViewValue.Value}"
-                            Classes="medium"
+                            avalonia1:AsvPalette.Size="Medium"
                             Kind="Pin"
                         />
                         <avalonia:MaterialIcon
                             IsVisible="{CompiledBinding !IsPinned.ViewValue.Value}"
-                            Classes="medium"
+                            avalonia1:AsvPalette.Size="Medium"
                             Kind="PinOutline"
                         />
                     </Panel>
@@ -53,7 +53,7 @@
                     <avalonia:MaterialIcon
                         avalonia1:AsvPalette.Color="Success"
                         Kind="FloppyDisk"
-                        Classes="big"
+                        avalonia1:AsvPalette.Size="Big"
                     />
                 </Panel>
                 <TextBlock

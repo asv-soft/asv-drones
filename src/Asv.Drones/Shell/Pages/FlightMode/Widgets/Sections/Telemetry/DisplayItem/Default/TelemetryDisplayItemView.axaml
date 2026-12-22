@@ -4,6 +4,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:drones="clr-namespace:Asv.Drones"
+    xmlns:avalonia="clr-namespace:Asv.Avalonia;assembly=Asv.Avalonia"
     xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
     mc:Ignorable="d"
     x:Class="Asv.Drones.TelemetryDisplayItemView"
@@ -33,7 +34,7 @@
             Command="{Binding RemoveCommand}"
             IsVisible="{Binding IsEditMode.Value}"
         >
-            <icons:MaterialIcon Kind="Close" Classes="small" />
+            <icons:MaterialIcon Kind="Close" avalonia:AsvPalette.Size="Small" />
         </Button>
     </Grid>
 </UserControl>

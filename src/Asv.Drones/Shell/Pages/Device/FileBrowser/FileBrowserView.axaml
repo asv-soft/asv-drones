@@ -153,7 +153,7 @@
                                                                 RelativeSource={RelativeSource AncestorType=TreeViewItem}}"
                                             Classes.selected="{Binding IsSelected,
                                                                 RelativeSource={RelativeSource AncestorType=TreeViewItem}}"
-                                            Classes="small"
+                                            avalonia1:AsvPalette.Size="Small"
                                         />
                                         <TextBlock
                                             Grid.Column="1"
@@ -228,14 +228,20 @@
                         IsEnabled="{Binding !IsUiBlocked.Value}"
                         CommandParameter="{Binding LocalSelectedItem.Value}"
                     >
-                        <avalonia:MaterialIcon Kind="TransferRight" Classes="big" />
+                        <avalonia:MaterialIcon
+                            Kind="TransferRight"
+                            avalonia1:AsvPalette.Size="Big"
+                        />
                     </Button>
                     <Button
                         Height="50"
                         IsEnabled="{Binding !IsUiBlocked.Value}"
                         Command="{Binding ShowDownloadPopupCommand}"
                     >
-                        <avalonia:MaterialIcon Kind="TransferLeft" Classes="big" />
+                        <avalonia:MaterialIcon
+                            Kind="TransferLeft"
+                            avalonia1:AsvPalette.Size="Big"
+                        />
                     </Button>
 
                     <Popup
@@ -354,7 +360,7 @@
                                                                 RelativeSource={RelativeSource AncestorType=TreeViewItem}}"
                                             Classes.selected="{Binding IsSelected,
                                                                 RelativeSource={RelativeSource AncestorType=TreeViewItem}}"
-                                            Classes="small"
+                                            avalonia1:AsvPalette.Size="Small"
                                         />
                                         <TextBlock
                                             Grid.Column="1"
