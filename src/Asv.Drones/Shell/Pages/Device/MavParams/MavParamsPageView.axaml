@@ -69,7 +69,7 @@
                         Height="{CompiledBinding #SearchBox.Bounds.Height}"
                     >
                         <avalonia:MaterialIcon
-                            Classes="medium"
+                            avalonia1:AsvPalette.Size="Medium"
                             Kind="PinOff"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -83,7 +83,7 @@
                         Height="{CompiledBinding #SearchBox.Bounds.Height}"
                     >
                         <avalonia:MaterialIcon
-                            Classes="medium"
+                            avalonia1:AsvPalette.Size="Medium"
                             Kind="Sync"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -97,7 +97,7 @@
                         Height="{CompiledBinding #SearchBox.Bounds.Height}"
                     >
                         <avalonia:MaterialIcon
-                            Classes="medium"
+                            avalonia1:AsvPalette.Size="Medium"
                             Kind="Star"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -132,20 +132,20 @@
                                         DoubleTapped="Button_DoubleTapped"
                                     >
                                         <avalonia:MaterialIcon
-                                            Classes="medium"
+                                            avalonia1:AsvPalette.Size="Medium"
                                             Kind="{Binding StarKind.Value}"
                                         />
                                     </ToggleButton>
                                     <avalonia:MaterialIcon
                                         IsVisible="{Binding IsPinned.ViewValue.Value}"
-                                        Classes="medium"
+                                        avalonia1:AsvPalette.Size="Medium"
                                         Margin="10 0 0 0"
                                         DockPanel.Dock="Right"
                                         Kind="Pin"
                                     />
                                     <avalonia:MaterialIcon
                                         IsVisible="{Binding !IsSynced.Value}"
-                                        Classes="medium"
+                                        avalonia1:AsvPalette.Size="Medium"
                                         Margin="10 0 0 0"
                                         DockPanel.Dock="Right"
                                         Kind="FloppyDisk"
