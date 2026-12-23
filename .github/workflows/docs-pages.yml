@@ -6,12 +6,12 @@ on:
     paths:
       - 'src/Writerside/**'
       - 'src/Directory.Build.props'
-      - '.github/workflows/docs.yml'
+      - '.github/workflows/docs-pages.yml'
   pull_request:
     paths:
       - 'src/Writerside/**'
       - 'src/Directory.Build.props'
-      - '.github/workflows/docs.yml'
+      - '.github/workflows/docs-pages.yml'
   workflow_dispatch:
 
 permissions:

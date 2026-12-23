@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE buildprofiles SYSTEM "https://resources.jetbrains.com/writerside/1.0/build-profiles.dtd">
+<buildprofiles xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/build-profiles.xsd"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <variables></variables>
+    <build-profile instance="asv-drones">
+        <variables>
+            <primary-color>blue</primary-color>
+            <link-color>blue</link-color>
+            <custom-favicons>asv-drones-128.png</custom-favicons>
+            <web-root>https://asv.me/asv-drones</web-root>
+            <noindex-content>false</noindex-content>
+        </variables>
+
+        <footer>
+            <link href="https://asv.me/">Official website</link>
+            <link href="https://github.com/asv-soft/asv-drones/issues">Issue tracker and Support</link>
+            <link href="mailto:me@asv.me">Contact us</link>
+
+            <copyright>(c) 2026 Asv Soft LLC</copyright>
+        </footer>
+    </build-profile>
+
+</buildprofiles>
