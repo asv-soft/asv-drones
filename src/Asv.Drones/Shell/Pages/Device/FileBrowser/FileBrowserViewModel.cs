@@ -643,7 +643,7 @@ public class FileBrowserViewModel
             Title = RS.FileBrowserViewModel_BurstDownloadDialog_Title,
             PrimaryButtonText = RS.FileBrowserViewModel_BurstDownloadDialog_PrimaryButtonText,
             SecondaryButtonText = RS.FileBrowserViewModel_BurstDownloadDialog_SecondaryButtonText,
-            IsPrimaryButtonEnabled = viewModel.IsValid.Value,
+            IsPrimaryButtonEnabled = viewModel.IsValid.CurrentValue,
             IsSecondaryButtonEnabled = true,
         };
         viewModel.ApplyDialog(dialog);
