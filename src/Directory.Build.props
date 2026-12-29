@@ -1,13 +1,13 @@
 <Project>
     <PropertyGroup>
-        <ProductVersion>3.0.2-dev.1</ProductVersion>
+        <ProductVersion>4.0.0-rc.1</ProductVersion>
         <TargetFramework>net10.0</TargetFramework>
 
         <AvaloniaVersion>12.1.4</AvaloniaVersion>
         <AvaloniaDataGridVersion>12.1.2</AvaloniaDataGridVersion>
-        <AsvAvaloniaVersion>3.1.2-dev.10</AsvAvaloniaVersion>
-        <AsvMavlinkVersion>4.4.6-dev.3</AsvMavlinkVersion>
-        <AsvGnssVersion>2.5.3-dev.0</AsvGnssVersion>
+        <AsvAvaloniaVersion>4.0.0-rc.1</AsvAvaloniaVersion>
+        <AsvMavlinkVersion>4.5.0-rc.1</AsvMavlinkVersion>
+        <AsvGnssVersion>2.5.3-rc.1</AsvGnssVersion>
         <AsvLauncherApiVersion>0.0.1</AsvLauncherApiVersion>
 
         <FileVersion>$(ProductVersion)</FileVersion>

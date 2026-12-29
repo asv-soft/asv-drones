@@ -25,7 +25,6 @@ public static class PagesRegistrations
         {
             this.RegisterMavParams();
             this.RegisterFlightMode();
-            this.RegisterPlaning();
             this.RegisterFileBrowser();
             this.RegisterSetup();
             return this;
